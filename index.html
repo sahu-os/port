@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cyan" data-font="tech">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>TANMAY SAHU — Architect of Web, AI &amp; Digital Media</title>
+  <meta name="description" content="Official interactive portfolio of Tanmay Sahu — Full-Stack Web Developer, AI Systems Builder, and Video Editor." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Live Reactive Neural Network Background -->
+  <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+  <div class="ambient-mesh" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-box">
+      <div class="pre-line"><span class="pre-dot"></span><span>INITIALIZING TANMAY.OS KERNEL</span></div>
+      <div class="pre-num" id="loaderPercent">00%</div>
+      <div class="pre-track"><div class="pre-fill" id="loaderFill"></div></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Optional Top Announcement Banner (100% Editable in CMS) -->
+  <div class="top-banner section-hidden" id="topBanner">
+    <span id="bannerText">Custom Portfolio + Hidden Live CMS starting at ₹1,999</span>
+    <a href="#contact" id="bannerLink">Claim Slot &rarr;</a>
+  </div>
+
+  <!-- Floating Glass Pill Navigation (Linear / VisionOS Style) -->
+  <header class="dock-header" id="navbar">
+    <div class="dock-pill">
+      <!-- Secret Trigger: 5 rapid taps opens God-Mode CMS -->
+      <a href="#hero" class="brand" id="secretLogo">
+        <span class="brand-hex"></span>
+        <span class="brand-text" id="navBrandText">TANMAY<span class="accent">.</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#skills" data-nav-sec="skills">Skills</a>
+        <a href="#work" data-nav-sec="projects">Work</a>
+        <a href="#estimator" data-nav-sec="estimator">Quote</a>
+        <a href="#pricing" data-nav-sec="pricing">Plans</a>
+        <a href="#faq" data-nav-sec="faq">FAQ</a>
+        <a href="#contact" class="nav-pill-cta">Hire Me</a>
+      </nav>
+
+      <div class="dock-right">
+        <button type="button" class="cmd-trigger" id="cmdTriggerBtn" data-section="cmdPalette" title="Open Command Palette (Ctrl+K)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <span class="cmd-txt">Cmd</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- HERO: Asymmetric Architect Layout + Real Interactive Shell Terminal -->
+  <section class="hero" id="hero">
+    <div class="container hero-wrap">
+      <div class="hero-left">
+        <div class="status-chip reveal" id="heroStatusPill">
+          <span class="pulse-dot" id="statusDot"></span>
+          <span id="heroStatusText">ONLINE &bull; ACCEPTING FREELANCE BUILDS</span>
+        </div>
+
+        <h1 class="hero-title reveal" id="heroTitle">
+          Engineering Next-Gen<br />Web, AI &amp; <span class="text-gradient">Cinema.</span>
+        </h1>
+
+        <p class="hero-bio reveal" id="heroBio">
+          Main hoon Tanmay Sahu &mdash; Full-Stack Web Developer, AI Systems Builder aur Video Editor. Sirf static pages nahi, main live cloud apps, hidden phone-editable CMS, voice AI bots aur high-retention visuals banata hoon.
+        </p>
+
+        <div class="hero-btns reveal">
+          <a href="#work" class="btn btn-primary" id="heroCta1">
+            <span>View Live Work</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </a>
+          <a href="#estimator" class="btn btn-glass" id="heroCta2" data-nav-sec="estimator">
+            <span>Build Custom Quote</span>
+          </a>
+        </div>
+
+        <div class="hero-stats reveal" id="heroMetrics"></div>
+      </div>
+
+      <!-- REAL WORKING INTERACTIVE TERMINAL -->
+      <div class="hero-right reveal" data-section="terminal">
+        <div class="term-window tilt-card">
+          <div class="term-bar">
+            <div class="term-dots"><span></span><span></span><span></span></div>
+            <span class="term-title">tanmay@architect-os: ~/portfolio</span>
+            <span class="term-badge">INTERACTIVE</span>
+          </div>
+
+          <div class="term-screen" id="termOutput"></div>
+
+          <div class="term-quick" id="termQuickBtns">
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="projects">projects</button>
+            <button type="button" data-cmd="skills">skills</button>
+            <button type="button" data-cmd="quote">quote</button>
+            <button type="button" data-cmd="matrix">matrix</button>
+            <button type="button" data-cmd="help">help</button>
+          </div>
+
+          <form class="term-input-row" id="termForm">
+            <span class="term-prompt">$</span>
+            <input type="text" id="termInput" placeholder="Type command (help, projects, skills, matrix)..." autocomplete="off" />
+            <button type="submit" class="term-run">Run</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Marquee (Editable in CMS) -->
+  <section class="marquee-band" data-section="marquee" aria-label="Technologies">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </section>
+
+  <!-- Interactive Skill Matrix & Capabilities -->
+  <section class="section" id="skills" data-section="skills">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">01 // CAPABILITY MATRIX</span>
+          <h2 class="sec-title">Full-Stack Tech &amp; Creative Power</h2>
+        </div>
+        <p class="sec-sub">Code, Cloud, AI aur Video Editing &mdash; har layer par complete mastery.</p>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Featured Projects with 3D Holographic Spotlight -->
+  <section class="section sec-alt" id="work" data-section="projects">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">02 // SHIPPED ARCHITECTURE</span>
+          <h2 class="sec-title">Projects, AI Tools &amp; Edits</h2>
+        </div>
+        <div class="filter-bar" id="filterBar" role="tablist">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="web" type="button">Web &amp; Apps</button>
+          <button class="filter-btn" data-filter="ai" type="button">AI &amp; Python</button>
+          <button class="filter-btn" data-filter="client" type="button">Client Work</button>
+          <button class="filter-btn" data-filter="video" type="button">Video Edits</button>
+        </div>
+      </div>
+      <div class="work-grid" id="workGrid"></div>
+    </div>
+  </section>
+
+  <!-- Live Interactive Quote Engine (100% Editable Items & Prices in CMS) -->
+  <section class="section" id="estimator" data-section="estimator">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">03 // LIVE QUOTE ENGINE</span>
+          <h2 class="sec-title">Configure Your Project Budget</h2>
+        </div>
+        <p class="sec-sub">Features select karein aur live cost calculate karke 1 click mein WhatsApp par bhejein.</p>
+      </div>
+
+      <div class="estimator-shell reveal">
+        <div class="est-left">
+          <div>
+            <span class="est-k">STEP 01 // SELECT BASE SYSTEM</span>
+            <div class="est-type-grid" id="estTypes"></div>
+          </div>
+          <div>
+            <span class="est-k">STEP 02 // POWER MODULES (ADD-ONS)</span>
+            <div class="est-addons" id="estAddons"></div>
+          </div>
+        </div>
+        <div class="est-right">
+          <span class="eyebrow">INSTANT ESTIMATE</span>
+          <div class="est-total" id="estTotalDisplay">₹0</div>
+          <p class="est-caption">Approx investment &mdash; final scope WhatsApp par lock hota hai.</p>
+          <ul class="est-list" id="estBreakdown"></ul>
+          <button type="button" class="btn btn-primary full-w" id="sendEstimateBtn">
+            <span>Send Quote on WhatsApp</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Pricing Plans -->
+  <section class="section sec-alt" id="pricing" data-section="pricing">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">04 // PACKAGES</span>
+          <h2 class="sec-title">Clear Plans, Zero Hidden Costs</h2>
+        </div>
+      </div>
+      <div class="pricing-grid" id="pricingGrid"></div>
+    </div>
+  </section>
+
+  <!-- Client Reviews -->
+  <section class="section" id="reviews" data-section="reviews">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">05 // VERIFIED FEEDBACK</span>
+          <h2 class="sec-title">What Clients &amp; Creators Say</h2>
+        </div>
+      </div>
+      <div class="reviews-grid" id="reviewsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Interactive FAQ Accordion -->
+  <section class="section sec-alt" id="faq" data-section="faq">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div>
+          <span class="eyebrow">06 // QUESTIONS ANSWERED</span>
+          <h2 class="sec-title">Frequently Asked Questions</h2>
+        </div>
+      </div>
+      <div class="faq-list reveal" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- Contact Hub -->
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-left reveal">
+        <span class="eyebrow">07 // DIRECT UPLINK</span>
+        <h2 class="sec-title">Let's Build Something Unforgettable</h2>
+        <p class="contact-lead" id="contactLead">
+          Custom website, business app, AI chatbot ya video editing &mdash; apna idea bhejiye aur fast execution payein.
+        </p>
+
+        <div class="contact-stack">
+          <div class="contact-card">
+            <div class="c-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div class="c-meta">
+              <span>Phone &amp; WhatsApp</span>
+              <a href="#contact" id="displayPhone">Set in Owner CMS</a>
+            </div>
+            <div class="c-acts">
+              <button type="button" class="mini-btn" id="copyPhoneBtn">Copy</button>
+              <a href="#contact" id="directWaBtn" target="_blank" rel="noopener" class="mini-btn wa">Chat</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="c-ico">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div class="c-meta">
+              <span>Email Address</span>
+              <a href="#contact" id="displayEmail">Set in Owner CMS</a>
+            </div>
+            <div class="c-acts">
+              <button type="button" class="mini-btn" id="copyEmailBtn">Copy</button>
+            </div>
+          </div>
+
+          <div class="social-bar" id="socialLinksRow"></div>
+        </div>
+      </div>
+
+      <div class="contact-form-box reveal">
+        <h3>Launch a Project Brief</h3>
+        <form id="briefForm">
+          <div class="f-row">
+            <div class="f-grp"><label for="clientName">Your Name</label><input type="text" id="clientName" placeholder="e.g. Rohan Sharma" required /></div>
+            <div class="f-grp">
+              <label for="projectType">Category</label>
+              <select id="projectType">
+                <option value="Custom Website + Hidden CMS">Custom Website + Hidden CMS</option>
+                <option value="Business Web App / POS">Business Web App / POS</option>
+                <option value="AI Assistant / Python Tool">AI Assistant / Python Tool</option>
+                <option value="Video Editing (Reels / YouTube)">Video Editing (Reels / YouTube)</option>
+              </select>
+            </div>
+          </div>
+          <div class="f-grp"><label for="projectBudget">Budget (INR)</label><input type="text" id="projectBudget" placeholder="e.g. Rs. 2,500 or Flexible" /></div>
+          <div class="f-grp"><label for="projectDetails">Project Details</label><textarea id="projectDetails" rows="3" placeholder="Apne project ka idea, reference link ya deadline likhein..." required></textarea></div>
+          <div class="f-btns">
+            <button type="submit" class="btn btn-primary full-w">Send via WhatsApp</button>
+            <button type="button" id="sendEmailBtn" class="btn btn-glass full-w">Send via Email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-text" id="footerBrandText">TANMAY<span class="accent">.</span></span>
+        <p class="footer-copy">&copy; <span id="year"></span> <span id="footerName">Tanmay Sahu</span> &bull; <span id="footerLocation">Chhindwara, MP, India</span></p>
+      </div>
+      <div class="footer-links" id="footerRight"></div>
+    </div>
+  </footer>
+
+  <!-- Floating Stack: Live AI Assistant + WhatsApp -->
+  <div class="fab-stack">
+    <button type="button" id="aiLauncherBtn" class="floating-ai section-hidden" aria-label="Ask AI">
+      <span class="ai-orb"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg></span>
+      <span id="aiFabLabel">Ask Tanmay AI</span>
+    </button>
+
+    <a href="#contact" id="floatingWa" class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp" data-section="floatingWa">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.45-4.44 9.87-9.9 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+    </a>
+  </div>
+
+  <!-- SPOTLIGHT COMMAND PALETTE (Ctrl+K) -->
+  <div class="modal-backdrop" id="cmdModal" aria-hidden="true">
+    <div class="cmd-box">
+      <div class="cmd-head">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input type="text" id="cmdInput" placeholder="Search sections, actions, themes..." autocomplete="off" />
+        <button type="button" class="mini-btn" id="closeCmdBtn">Esc</button>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- LIVE AI ASSISTANT DRAWER -->
+  <div class="ai-chat-window" id="aiChatWindow" aria-hidden="true">
+    <div class="ai-chat-header">
+      <div class="ai-head-left">
+        <div class="ai-avatar"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.4 8.6L21 11L14.4 13.4L12 20L9.6 13.4L3 11L9.6 8.6L12 2Z"/></svg></div>
+        <div>
+          <strong id="aiBotTitle">Tanmay AI</strong>
+          <span class="ai-online-tag"><span class="ai-dot"></span>Studio AI &bull; Live</span>
+        </div>
+      </div>
+      <div class="ai-head-actions">
+        <button type="button" class="ai-icon-btn ai-voice-on" id="aiVoiceBtn" title="Toggle Voice">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="v-lbl">ON</span>
+        </button>
+        <button type="button" class="ai-icon-btn" id="aiClearBtn">Clear</button>
+        <button type="button" class="ai-icon-btn" id="aiCloseBtn">&times;</button>
+      </div>
+    </div>
+    <div class="ai-messages" id="aiMessages"></div>
+    <div class="ai-quick-chips" id="aiQuickChips"></div>
+    <form class="ai-input-bar" id="aiChatForm">
+      <input type="text" id="aiUserInput" placeholder="Ask anything about Tanmay's work, pricing or AI..." autocomplete="off" />
+      <button type="submit" class="ai-send-btn" id="aiSendBtn" aria-label="Send">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- DUAL PROJECT MODAL (Live Website + GitHub + Video Player) -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeModalBtn" type="button">&times;</button>
+      <div class="modal-screen">
+        <div class="modal-screen-bg"></div>
+        <div class="modal-screen-content" id="modalFallback">
+          <span class="work-badge" id="modalTag">PROJECT</span>
+          <div class="modal-code-badge" id="modalTechBadge">STACK</div>
+        </div>
+        <div class="modal-player-mount" id="modalPlayerMount"></div>
+      </div>
+      <div class="modal-info">
+        <h3 id="modalTitle">Project</h3>
+        <p id="modalDesc">Description</p>
+        <div class="modal-specs">
+          <div><span class="spec-k">Tech Stack</span><strong id="modalStack">-</strong></div>
+          <div><span class="spec-k">Key Features</span><strong id="modalSpecs">-</strong></div>
+          <div><span class="spec-k">Category</span><strong id="modalCat">-</strong></div>
+        </div>
+        <div class="modal-action-row">
+          <a href="#" id="modalLiveLink" target="_blank" rel="noopener" class="btn btn-glass full-w section-hidden">Open Live Site &nearr;</a>
+          <a href="#" id="modalGithubLink" target="_blank" rel="noopener" class="btn btn-outline full-w section-hidden">Source Code &nearr;</a>
+          <a href="#" id="modalBookLink" target="_blank" rel="noopener" class="btn btn-primary full-w">Build Similar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HIDDEN OWNER PIN GATE -->
+  <div class="modal-backdrop" id="pinModal" aria-hidden="true">
+    <div class="pin-box">
+      <button class="modal-close" id="closePinBtn" type="button">&times;</button>
+      <span class="eyebrow">TANMAY.OS // GOD MODE</span>
+      <h3>Enter Owner PIN</h3>
+      <p class="muted-sm">Total control panel — invisible to visitors.</p>
+      <form id="pinForm">
+        <input type="password" id="pinInput" inputmode="numeric" maxlength="10" placeholder="Enter PIN" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary full-w">Unlock God Mode</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===============================================================
+       8-TAB "GOD MODE" OWNER CMS — CONTROL EVERY SINGLE PIXEL & ITEM
+       =============================================================== -->
+  <div class="admin-overlay" id="adminOverlay" aria-hidden="true">
+    <div class="admin-shell">
+      <div class="admin-topbar">
+        <div><span class="badge-live">GOD MODE CMS</span><strong>Tanmay.OS Total Control</strong></div>
+        <div class="admin-top-actions">
+          <button class="btn btn-primary btn-sm" id="adminPublishBtn" type="button">Save &amp; Publish Live</button>
+          <button class="mini-btn" id="closeAdminBtn" type="button">Close</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" id="adminTabs">
+        <button class="admin-tab active" data-tab="tabDesign" type="button">1. Design &amp; Toggles</button>
+        <button class="admin-tab" data-tab="tabIdentity" type="button">2. Identity &amp; Hero</button>
+        <button class="admin-tab" data-tab="tabSkills" type="button">3. Skills &amp; Marquee</button>
+        <button class="admin-tab" data-tab="tabProjects" type="button">4. Projects</button>
+        <button class="admin-tab" data-tab="tabMoney" type="button">5. Quote &amp; Pricing</button>
+        <button class="admin-tab" data-tab="tabSocialProof" type="button">6. Reviews &amp; FAQ</button>
+        <button class="admin-tab" data-tab="tabAI" type="button">7. AI Assistant</button>
+        <button class="admin-tab" data-tab="tabCloud" type="button">8. Cloud &amp; Backup</button>
+      </div>
+
+      <div class="admin-body">
+        <!-- TAB 1: DESIGN ENGINE & ALL TOGGLES -->
+        <div class="admin-panel active" id="tabDesign">
+          <h4>Theme Presets + Custom Color Picker</h4>
+          <div class="theme-picker" id="themePicker">
+            <button type="button" class="theme-chip" data-pick-theme="cyan"><span style="background:#06b6d4"></span>Cyber Cyan</button>
+            <button type="button" class="theme-chip" data-pick-theme="emerald"><span style="background:#10b981"></span>Matrix Green</button>
+            <button type="button" class="theme-chip" data-pick-theme="violet"><span style="background:#a855f7"></span>Neon Violet</button>
+            <button type="button" class="theme-chip" data-pick-theme="amber"><span style="background:#f59e0b"></span>Solar Amber</button>
+            <button type="button" class="theme-chip" data-pick-theme="crimson"><span style="background:#ef4444"></span>Crimson Red</button>
+            <button type="button" class="theme-chip" data-pick-theme="mono"><span style="background:#f4f4f5"></span>Stealth Mono</button>
+          </div>
+
+          <div class="adm-card mt-12">
+            <label class="toggle-item"><input type="checkbox" id="admUseCustomColors" /><span><strong>Use My Own Custom Colors</strong> (Overrides preset)</span></label>
+            <div class="adm-grid-3 mt-10">
+              <div><label class="adm-lbl">Primary Accent</label><input type="color" id="admColor1" class="color-inp" /></div>
+              <div><label class="adm-lbl">Secondary Glow</label><input type="color" id="admColor2" class="color-inp" /></div>
+              <div>
+                <label class="adm-lbl">Font Family Style</label>
+                <select id="admFontStyle" class="adm-input">
+                  <option value="tech">Syne + Inter (Futuristic)</option>
+                  <option value="grotesk">Space Grotesk (Developer)</option>
+                  <option value="clean">Plus Jakarta (Agency Clean)</option>
+                </select>
+              </div>
+            </div>
+            <div class="mt-10">
+              <label class="adm-lbl">Card Corner Roundness: <strong id="radiusVal">20px</strong></label>
+              <input type="range" id="admRadius" min="6" max="30" value="20" class="range-inp" />
+            </div>
+          </div>
+
+          <h4 class="mt-20">Top Offer / Announcement Banner</h4>
+          <div class="adm-card">
+            <label class="toggle-item"><input type="checkbox" id="admBannerOn" /><span>Show Top Announcement Ribbon</span></label>
+            <div class="adm-grid-2 mt-10">
+              <input type="text" id="admBannerText" class="adm-input" placeholder="Banner text (e.g. Limited Offer...)" />
+              <input type="text" id="admBannerUrl" class="adm-input" placeholder="Link (#contact or https://...)" />
+            </div>
+          </div>
+
+          <h4 class="mt-20">Visual Effects &amp; Section Visibility (ON / OFF Everything)</h4>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="admParticles" /><span>Neural Particle Background</span></label>
+            <label class="toggle-item"><input type="checkbox" id="admTilt" /><span>3D Holographic Card Tilt</span></label>
+            <label class="toggle-item"><input type="checkbox" id="admCursor" /><span>Custom Magnetic Cursor</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togCmd" /><span>Spotlight Command Bar (Ctrl+K)</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togTerminal" /><span>Hero Interactive Terminal</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togMarquee" /><span>Scrolling Tech Marquee</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togSkills" /><span>Capability / Skills Matrix</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togProjects" /><span>Projects Section</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togEstimator" /><span>Live Quote Calculator</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togPricing" /><span>Pricing Packages</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togReviews" /><span>Client Reviews</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togFaq" /><span>FAQ Accordion</span></label>
+            <label class="toggle-item"><input type="checkbox" id="togWa" /><span>Floating WhatsApp Button</span></label>
+          </div>
+
+          <h4 class="mt-20">Availability Status &amp; Security PIN</h4>
+          <div class="adm-grid-3">
+            <div>
+              <label class="adm-lbl">Status Dot</label>
+              <select id="admStatusPreset" class="adm-input">
+                <option value="available">Available (Green)</option>
+                <option value="limited">Limited Slots (Amber)</option>
+                <option value="booked">Booked (Red)</option>
+              </select>
+            </div>
+            <div><label class="adm-lbl">Status Text</label><input type="text" id="admStatusText" class="adm-input" /></div>
+            <div><label class="adm-lbl">Owner Secret PIN</label><input type="text" id="admPin" class="adm-input" /></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: IDENTITY, HERO, TERMINAL & SOCIALS -->
+        <div class="admin-panel" id="tabIdentity">
+          <div class="adm-grid-2">
+            <div><label class="adm-lbl">Navbar Brand Name</label><input type="text" id="admName" class="adm-input" /></div>
+            <div><label class="adm-lbl">Full Name</label><input type="text" id="admFullName" class="adm-input" /></div>
+          </div>
+          <div class="adm-grid-3 mt-10">
+            <div><label class="adm-lbl">WhatsApp Phone (10 digits)</label><input type="text" id="admPhone" class="adm-input" placeholder="e.g. 9876543210" /></div>
+            <div><label class="adm-lbl">Email</label><input type="email" id="admEmail" class="adm-input" placeholder="you@gmail.com" /></div>
+            <div><label class="adm-lbl">Location</label><input type="text" id="admLocation" class="adm-input" /></div>
+          </div>
+          <div class="adm-grid-2 mt-10">
+            <div><label class="adm-lbl">Hero Headline (| for line break)</label><input type="text" id="admHeadline" class="adm-input" /></div>
+            <div><label class="adm-lbl">Hero Gradient Word</label><input type="text" id="admHighlight" class="adm-input" /></div>
+          </div>
+          <label class="adm-lbl mt-10">Hero Bio</label>
+          <textarea id="admBio" rows="2" class="adm-input"></textarea>
+          <div class="adm-grid-2 mt-10">
+            <div><label class="adm-lbl">Primary Button Text</label><input type="text" id="admCta1" class="adm-input" /></div>
+            <div><label class="adm-lbl">Secondary Button Text</label><input type="text" id="admCta2" class="adm-input" /></div>
+          </div>
+          <label class="adm-lbl mt-10">Terminal Welcome Line</label>
+          <input type="text" id="admTermIntro" class="adm-input" />
+          <label class="adm-lbl mt-10">Contact Section Intro</label>
+          <input type="text" id="admContactLead" class="adm-input" />
+
+          <h4 class="mt-20">Social &amp; Profile Links</h4>
+          <div class="adm-grid-2">
+            <div><label class="adm-lbl">YouTube URL</label><input type="url" id="admYt" class="adm-input" /></div>
+            <div><label class="adm-lbl">Instagram URL</label><input type="url" id="admInsta" class="adm-input" /></div>
+            <div><label class="adm-lbl">GitHub URL</label><input type="url" id="admGithub" class="adm-input" /></div>
+            <div><label class="adm-lbl">Fiverr / LinkedIn URL</label><input type="url" id="admFiverr" class="adm-input" /></div>
+          </div>
+
+          <div class="panel-head-row mt-20">
+            <h4>Hero Stats</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addStatBtn">+ Add Stat</button>
+          </div>
+          <div id="admStatsList" class="adm-card-stack"></div>
+        </div>
+
+        <!-- TAB 3: SKILLS & MARQUEE -->
+        <div class="admin-panel" id="tabSkills">
+          <h4>Scrolling Marquee Items (comma separated)</h4>
+          <textarea id="admMarquee" rows="2" class="adm-input" placeholder="HTML5, CSS3, JAVASCRIPT, PYTHON, FIREBASE..."></textarea>
+
+          <div class="panel-head-row mt-20">
+            <h4>Skill Categories &amp; Progress Bars</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addSkillGroupBtn">+ Add Skill Group</button>
+          </div>
+          <div id="admSkillsList" class="adm-card-stack"></div>
+        </div>
+
+        <!-- TAB 4: PROJECTS -->
+        <div class="admin-panel" id="tabProjects">
+          <div class="panel-head-row">
+            <h4>Portfolio Projects (Web, AI, Client, Video)</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addProjectBtn">+ Add Project</button>
+          </div>
+          <div id="admProjectsList" class="adm-card-stack"></div>
+        </div>
+
+        <!-- TAB 5: QUOTE ESTIMATOR + PRICING PLANS -->
+        <div class="admin-panel" id="tabMoney">
+          <div class="panel-head-row">
+            <h4>Quote Estimator — Base Systems</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addEstBaseBtn">+ Add Base Option</button>
+          </div>
+          <div id="admEstBaseList" class="adm-card-stack"></div>
+
+          <div class="panel-head-row mt-20">
+            <h4>Quote Estimator — Power Add-ons</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addEstAddonBtn">+ Add Module</button>
+          </div>
+          <div id="admEstAddonList" class="adm-card-stack"></div>
+
+          <div class="panel-head-row mt-20">
+            <h4>Pricing Packages Cards</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addPlanBtn">+ Add Plan</button>
+          </div>
+          <div id="admPricingList" class="adm-card-stack"></div>
+        </div>
+
+        <!-- TAB 6: REVIEWS & FAQ -->
+        <div class="admin-panel" id="tabSocialProof">
+          <div class="panel-head-row">
+            <h4>Client Reviews</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addReviewBtn">+ Add Review</button>
+          </div>
+          <div id="admReviewsList" class="adm-card-stack"></div>
+
+          <div class="panel-head-row mt-20">
+            <h4>FAQ Accordion Items</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addFaqBtn">+ Add FAQ</button>
+          </div>
+          <div id="admFaqList" class="adm-card-stack"></div>
+        </div>
+
+        <!-- TAB 7: AI ASSISTANT -->
+        <div class="admin-panel" id="tabAI">
+          <div class="panel-head-row">
+            <h4>Tanmay AI (Auto-Model + Zero-Hang + Auto-Voice)</h4>
+            <span class="badge-live" id="aiAdminStatusBadge">ADD KEY</span>
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="admAiEnabled" /><span>Enable Public AI Assistant</span></label>
+            <label class="toggle-item"><input type="checkbox" id="admAiDefaultVoice" /><span>Auto-Speak Replies by Default</span></label>
+          </div>
+
+          <div class="adm-grid-2 mt-10">
+            <div>
+              <label class="adm-lbl">AI Provider</label>
+              <select id="admAiProvider" class="adm-input">
+                <option value="gemini">Google Gemini (Auto Live Discovery)</option>
+                <option value="groq">Groq (Bullet-Fast Llama - Recommended)</option>
+                <option value="openrouter">OpenRouter</option>
+              </select>
+            </div>
+            <div>
+              <label class="adm-lbl">AI Model</label>
+              <div class="flex-row">
+                <select id="admAiModel" class="adm-input"><option value="auto">Auto (Best Live Fast)</option></select>
+                <button type="button" class="mini-btn" id="refreshModelsBtn">Sync</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-10">
+            <label class="adm-lbl">API Key</label>
+            <div class="flex-row wrap-sm">
+              <input type="password" id="admAiKey" class="adm-input" placeholder="Paste Gemini / Groq / OpenRouter key" autocomplete="off" />
+              <button type="button" class="mini-btn" id="toggleKeyVisBtn">Show</button>
+              <button type="button" class="btn btn-glass btn-sm" id="testAiKeyBtn">Test Key</button>
+            </div>
+            <div class="cloud-status" id="aiTestResult">Tip: Free key from console.groq.com (fastest) or aistudio.google.com</div>
+          </div>
+
+          <div class="adm-grid-2 mt-10">
+            <div><label class="adm-lbl">AI Bot Name</label><input type="text" id="admAiBotName" class="adm-input" /></div>
+            <div><label class="adm-lbl">Floating Button Text</label><input type="text" id="admAiFabLabel" class="adm-input" /></div>
+          </div>
+          <label class="adm-lbl mt-10">Welcome Message</label>
+          <textarea id="admAiWelcome" rows="2" class="adm-input"></textarea>
+          <label class="adm-lbl mt-10">Quick Question Chips (1 per line: Label | Question)</label>
+          <textarea id="admAiChips" rows="3" class="adm-input"></textarea>
+          <label class="adm-lbl mt-10">Custom AI Rules &amp; Extra Knowledge</label>
+          <textarea id="admAiNotes" rows="3" class="adm-input"></textarea>
+        </div>
+
+        <!-- TAB 8: LIVE CLOUD & BACKUP -->
+        <div class="admin-panel" id="tabCloud">
+          <h4>Firebase Realtime Database Live Sync</h4>
+          <p class="muted-sm">Har publish seedha Firebase Cloud par save hota hai aur sabhi visitors ko instant live dikhta hai.</p>
+          <label class="adm-lbl">Firebase RTDB URL</label>
+          <input type="url" id="admFirebaseUrl" class="adm-input" />
+          <div class="cloud-status" id="cloudStatus">Connected</div>
+
+          <h4 class="mt-20">Backup &amp; Recovery</h4>
+          <div class="backup-actions">
+            <button type="button" class="btn btn-glass btn-sm" id="exportJsonBtn">Download JSON Backup</button>
+            <label class="btn btn-glass btn-sm" style="cursor:pointer;">Import JSON Backup<input type="file" id="importJsonInput" accept=".json" hidden /></label>
+            <button type="button" class="mini-btn danger" id="resetDefaultBtn">Factory Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
