@@ -452,8 +452,9 @@ async function callAiProvider(config, messages) {
 
   if (provider === "gemini") {
     const pool = [];
-    if (fastGeminiModel && !badModels.has(fastGeminiModel)) pool.push(fastGeminiModel);
-    if (chosen && chosen !== "auto" && !badModels.has(chosen) && !pool.includes(chosen)) pool.push(chosen);
+    if (badModels.size >= 4) badModels.clear();
+    if (chosen && chosen !== "auto") pool.push(chosen);
+    if (fastGeminiModel && !badModels.has(fastGeminiModel) && !pool.includes(fastGeminiModel)) pool.push(fastGeminiModel);
     ["gemini-2.5-flash-lite", "gemini-2.0-flash-lite", "gemini-2.0-flash", "gemini-2.5-flash", ...modelCache.list.map((m) => m.id)].forEach((m) => {
       if (m && !badModels.has(m) && !pool.includes(m)) pool.push(m);
     });
@@ -518,13 +519,19 @@ function applyDesignSettings() {
   root.style.setProperty("--radius", (Number(d.radius) || 20) + "px");
 
   if (d.useCustomColors) {
-    root.style.setProperty("--accent", d.customAccent || "#06b6d4");
+    const c1 = d.customAccent || "#06b6d4";
+    const rgb = hexToRgbStr(c1);
+    const [r, g, b] = rgb.split(",").map((n) => Number(n.trim()) || 0);
+    const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+    root.style.setProperty("--accent", c1);
     root.style.setProperty("--accent-2", d.customAccent2 || "#3b82f6");
-    root.style.setProperty("--accent-rgb", hexToRgbStr(d.customAccent || "#06b6d4"));
+    root.style.setProperty("--accent-rgb", rgb);
+    root.style.setProperty("--accent-ink", yiq >= 145 ? "#09090b" : "#ffffff");
   } else {
     root.style.removeProperty("--accent");
     root.style.removeProperty("--accent-2");
     root.style.removeProperty("--accent-rgb");
+    root.style.removeProperty("--accent-ink");
   }
 
   document.body.classList.toggle("no-custom-cursor", d.customCursor === false);
@@ -669,10 +676,10 @@ function renderSite() {
   if (wa) {
     const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent("Hi " + (p.fullName || p.name) + "! Mujhe ek project discuss karna hai.")}`;
     dPhone.textContent = "+91 " + p.phone; dPhone.href = "tel:+91" + p.phone;
-    dWa.href = waUrl; fWa.href = waUrl;
+    dWa.href = waUrl; dWa.target = "_blank"; fWa.href = waUrl; fWa.target = "_blank";
   } else {
     dPhone.textContent = "Set in Owner CMS (5-tap logo)"; dPhone.href = "#contact";
-    dWa.href = "#contact"; fWa.href = "#contact";
+    dWa.href = "#contact"; dWa.removeAttribute("target"); fWa.href = "#contact"; fWa.removeAttribute("target");
   }
   const dEmail = document.getElementById("displayEmail");
   if (p.email) { dEmail.textContent = p.email; dEmail.href = "mailto:" + p.email; }
@@ -915,7 +922,7 @@ document.addEventListener("DOMContentLoaded", () => {
     lBtn.classList.toggle("section-hidden", !pr.liveUrl); if (pr.liveUrl) lBtn.href = pr.liveUrl;
     gBtn.classList.toggle("section-hidden", !pr.githubUrl); if (pr.githubUrl) gBtn.href = pr.githubUrl;
     const wa = cleanPhone(state.profile.phone);
-    document.getElementById("modalBookLink").href = wa ? `https://wa.me/${wa}?text=${encodeURIComponent("Hi " + state.profile.fullName + "! Mujhe '" + pr.title + "' jaisa project banwana hai.")}` : "#contact";
+    const mb = document.getElementById("modalBookLink"); if (wa) { mb.href = `https://wa.me/${wa}?text=${encodeURIComponent("Hi " + state.profile.fullName + "! Mujhe '" + pr.title + "' jaisa project banwana hai.")}`; mb.target = "_blank"; mb.onclick = null; } else { mb.href = "#contact"; mb.removeAttribute("target"); mb.onclick = closeProjectModal; }
     const emb = buildEmbedHtml(pr.videoUrl);
     if (emb) { pMount.innerHTML = emb; pMount.classList.add("active"); pFall.style.display = "none"; }
     else { pMount.innerHTML = ""; pMount.classList.remove("active"); pFall.style.display = "flex"; }
@@ -1545,5 +1552,94 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     placeNav();
     window.addEventListener("resize", placeNav);
+  });
+})();
+/* FULL_AUDIT_FIX_V5 */
+(function () {
+  window.addEventListener("DOMContentLoaded", () => {
+    // 1. Mobile Menu Back-Button + Background Scroll Lock
+    const nav = document.getElementById("navLinks");
+    const backdrop = document.getElementById("navBackdrop");
+    if (nav && backdrop) {
+      let navWasOpen = false;
+      let closingNavByPop = false;
+      let navAnchorClicked = false;
+
+      nav.querySelectorAll('a[href^="#"]').forEach((a) => {
+        a.addEventListener("click", () => { navAnchorClicked = true; setTimeout(() => { navAnchorClicked = false; }, 350); });
+      });
+
+      new MutationObserver(() => {
+        const isOpen = nav.classList.contains("open");
+        if (isOpen === navWasOpen) return;
+        navWasOpen = isOpen;
+        if (isOpen) {
+          document.body.style.overflow = "hidden";
+          try { history.pushState({ osMobNav: true }, ""); } catch (_) {}
+        } else {
+          if (!document.getElementById("adminOverlay")?.classList.contains("open")) {
+            document.body.style.overflow = "";
+          }
+          if (!closingNavByPop && !navAnchorClicked && history.state && history.state.osMobNav) {
+            try { history.back(); } catch (_) {}
+          }
+        }
+      }).observe(nav, { attributes: true, attributeFilter: ["class"] });
+
+      window.addEventListener("popstate", () => {
+        if (nav.classList.contains("open")) {
+          closingNavByPop = true;
+          backdrop.click();
+          setTimeout(() => { closingNavByPop = false; }, 150);
+        }
+      });
+    }
+
+    // 2. Command Palette (Ctrl+K) Enter-to-Run + Empty Message
+    const cmdInput = document.getElementById("cmdInput");
+    const cmdList = document.getElementById("cmdList");
+    if (cmdInput && cmdList) {
+      cmdInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          const first = cmdList.querySelector(".cmd-item");
+          if (first) first.click();
+        }
+      });
+      cmdInput.addEventListener("input", () => {
+        if (!cmdList.querySelector(".cmd-item")) {
+          cmdList.innerHTML = '<div class="cmd-empty">No matching command found</div>';
+        }
+      });
+    }
+
+    // 3. Live Preview for Custom Colors & Font Style inside God-Mode CMS
+    const cUse = document.getElementById("admUseCustomColors");
+    const c1El = document.getElementById("admColor1");
+    const c2El = document.getElementById("admColor2");
+    const fEl  = document.getElementById("admFontStyle");
+    const previewDesignLive = () => {
+      if (!cUse || !c1El || !c2El || !fEl) return;
+      const root = document.documentElement;
+      root.setAttribute("data-font", fEl.value || "tech");
+      if (cUse.checked) {
+        const hex = c1El.value || "#06b6d4";
+        const h = hex.replace("#", "");
+        const r = parseInt(h.slice(0,2),16)||0, g = parseInt(h.slice(2,4),16)||0, b = parseInt(h.slice(4,6),16)||0;
+        const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+        root.style.setProperty("--accent", hex);
+        root.style.setProperty("--accent-2", c2El.value || "#3b82f6");
+        root.style.setProperty("--accent-rgb", `${r}, ${g}, ${b}`);
+        root.style.setProperty("--accent-ink", yiq >= 145 ? "#09090b" : "#ffffff");
+      } else {
+        root.style.removeProperty("--accent");
+        root.style.removeProperty("--accent-2");
+        root.style.removeProperty("--accent-rgb");
+        root.style.removeProperty("--accent-ink");
+      }
+    };
+    [cUse, c1El, c2El, fEl].forEach((el) => {
+      if (el) { el.addEventListener("input", previewDesignLive); el.addEventListener("change", previewDesignLive); }
+    });
   });
 })();
