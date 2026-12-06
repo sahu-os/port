@@ -500,3 +500,22 @@ body.no-custom-cursor .cursor-dot, body.no-custom-cursor .cursor-ring { display:
   .floating-ai { padding: 8px 13px 8px 9px; font-size: 0.8rem; }
   .ai-chat-window { right: 10px; left: 10px; bottom: 10px; width: auto; height: 82svh; border-radius: 18px; }
 }
+/* MOBILE_OVERFLOW_FIX_V1 */
+.hero, .section { max-width: 100%; overflow-x: clip; }
+.hero-left, .hero-right, .term-window, .term-bar, .term-quick, .term-input-row,
+.contact-left, .contact-form-box, .est-left, .est-right { min-width: 0; max-width: 100%; }
+.term-title { min-width: 0; flex: 1; }
+@media (max-width: 980px) {
+  .hero-wrap, .contact-grid, .estimator-shell { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .hero-title { font-size: clamp(1.55rem, 6.8vw, 2.15rem); line-height: 1.12; overflow-wrap: break-word; }
+  .hero-bio { font-size: 0.9rem; max-width: 100%; }
+  .status-chip { font-size: 0.62rem; max-width: 100%; white-space: normal; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+  .stat-v { font-size: 1.25rem; }
+  .stat-l { font-size: 0.68rem; line-height: 1.3; }
+  .est-total { font-size: 2rem; }
+  .term-bar { padding: 10px 11px; }
+  .term-badge { font-size: 0.58rem; padding: 2px 6px; }
+}
