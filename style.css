@@ -500,81 +500,60 @@ body.no-custom-cursor .cursor-dot, body.no-custom-cursor .cursor-ring { display:
   .floating-ai { padding: 8px 13px 8px 9px; font-size: 0.8rem; }
   .ai-chat-window { right: 10px; left: 10px; bottom: 10px; width: auto; height: 82svh; border-radius: 18px; }
 }
-/* MOBILE_PRO_POLISH_V2 */
-html, body { max-width: 100%; overflow-x: clip; }
-.hero, .section, .marquee-band { max-width: 100%; overflow-x: clip; }
+/* MOBILE_FINAL_FIX_V3 */
+html, body { width: 100%; max-width: 100%; overflow-x: hidden !important; }
+.hero, .section, .marquee-band, .dock-header { width: 100%; max-width: 100%; overflow-x: hidden; }
 #secretLogo { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
-
-/* Crisp modern numerals instead of ultra-wide stretched Syne digits */
-.stat-v, .est-total, .price-value, .pre-num {
-  font-family: 'Space Grotesk', 'Inter', sans-serif;
-  letter-spacing: -0.025em;
-}
-
-.hero-left, .hero-right, .term-window, .term-bar, .term-quick, .term-input-row,
-.contact-left, .contact-form-box, .est-left, .est-right, .skill-card, .work-card,
-.price-card, .review-card { min-width: 0; max-width: 100%; }
-.term-title { min-width: 0; flex: 1; }
+.stat-v, .est-total, .price-value, .pre-num { font-family: 'Space Grotesk', 'Inter', sans-serif !important; letter-spacing: -0.025em; }
 
 @media (max-width: 980px) {
-  .hero-wrap, .contact-grid, .estimator-shell { grid-template-columns: minmax(0, 1fr); }
+  .hero-wrap, .contact-grid, .estimator-shell {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    width: 100% !important;
+  }
+  .hero-left, .hero-right, .contact-left, .contact-form-box, .est-left, .est-right {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 
 @media (max-width: 680px) {
-  .container { width: 100%; padding: 0 16px; }
+  .container { width: 100% !important; max-width: 100% !important; padding: 0 15px !important; margin: 0 !important; }
   .dock-header { top: 8px; padding: 0 12px; margin-top: 8px; }
-  .dock-pill { padding: 8px 10px 8px 14px; border-radius: 16px; }
-  .brand-text { font-size: 1.12rem; }
+  .dock-pill { border-radius: 16px !important; padding: 8px 10px 8px 14px !important; }
+  .brand-text { font-size: 1.1rem !important; }
 
-  .hero { padding: 24px 0 40px; min-height: auto; }
-  .status-chip { font-size: 0.62rem; padding: 5px 11px; max-width: 100%; white-space: normal; line-height: 1.35; margin-bottom: 14px; }
-  .hero-title { font-size: clamp(1.65rem, 7.2vw, 2.2rem); line-height: 1.12; letter-spacing: -0.025em; overflow-wrap: break-word; margin-bottom: 14px; }
-  .hero-bio { font-size: 0.91rem; line-height: 1.62; max-width: 100%; margin-bottom: 20px; }
-  .hero-btns { gap: 10px; margin-bottom: 22px; }
-  .hero-btns .btn { padding: 13px 18px; border-radius: 13px; font-size: 0.92rem; }
+  .hero { padding: 20px 0 38px !important; min-height: auto !important; }
+  .status-chip { font-size: 0.62rem !important; padding: 5px 11px !important; max-width: 100%; white-space: normal; margin-bottom: 14px; }
+  .hero-title { font-size: clamp(1.42rem, 5.8vw, 1.92rem) !important; line-height: 1.16 !important; letter-spacing: -0.02em !important; word-break: break-word !important; margin-bottom: 14px !important; }
+  .hero-bio { font-size: 0.89rem !important; line-height: 1.6 !important; max-width: 100% !important; margin-bottom: 18px !important; }
+  .hero-btns { width: 100%; gap: 10px; margin-bottom: 20px !important; }
+  .hero-btns .btn { width: 100% !important; padding: 12px 16px !important; border-radius: 12px !important; }
 
-  /* 3 Sleek Mobile Glass Stat Cards */
-  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 16px; width: 100%; }
-  .hero-stats > div {
-    background: rgba(255, 255, 255, 0.038);
-    border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 11px 6px;
-    text-align: center;
-  }
-  .stat-v { font-size: 1.28rem; color: var(--accent); }
-  .stat-l { font-size: 0.65rem; line-height: 1.28; margin-top: 4px; }
+  /* 3 Clean Glass Stat Cards */
+  .hero-stats { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px !important; padding-top: 16px !important; width: 100% !important; }
+  .hero-stats > div { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 5px; text-align: center; min-width: 0; }
+  .stat-v { font-size: 1.18rem !important; color: var(--accent) !important; }
+  .stat-l { font-size: 0.63rem !important; line-height: 1.25 !important; margin-top: 3px; }
 
-  /* Compact App-Like Terminal */
-  .term-window { border-radius: 16px; }
-  .term-bar { padding: 9px 11px; }
-  .term-title { font-size: 0.64rem; }
-  .term-badge { font-size: 0.56rem; padding: 2px 6px; }
-  .term-screen { height: 175px; padding: 12px; font-size: 0.72rem; word-break: break-word; }
-  .term-input-row { padding: 8px 10px; }
-  .term-input-row input { font-size: 0.76rem; }
+  /* Terminal Perfect Mobile Fit */
+  .term-window { width: 100% !important; max-width: 100% !important; border-radius: 16px !important; }
+  .term-bar { padding: 9px 10px !important; gap: 6px !important; }
+  .term-title { font-size: 0.62rem !important; flex: 1 1 0% !important; min-width: 0 !important; }
+  .term-badge { font-size: 0.54rem !important; padding: 2px 6px !important; flex-shrink: 0 !important; }
+  .term-screen { height: 170px !important; padding: 11px !important; font-size: 0.72rem !important; word-break: break-word; }
+  .term-input-row { padding: 8px 10px !important; }
+  .term-input-row input { width: 0 !important; flex: 1 1 0% !important; min-width: 0 !important; font-size: 0.74rem !important; }
+  .term-run { flex-shrink: 0 !important; }
 
   /* Sections & Cards */
-  .section { padding: 48px 0; }
-  .sec-head { margin-bottom: 24px; gap: 12px; }
-  .sec-title { font-size: clamp(1.45rem, 6.2vw, 1.92rem); }
-  .sec-sub { font-size: 0.86rem; }
-  .skill-card, .price-card, .review-card, .contact-form-box { padding: 18px; border-radius: 16px; }
-  .work-thumb { height: 168px; }
-  .work-body { padding: 15px; }
-  .estimator-shell { padding: 16px; gap: 18px; border-radius: 16px; }
-  .est-choice { padding: 12px 13px; border-radius: 12px; }
-  .est-right { padding: 18px; border-radius: 14px; }
-  .est-total { font-size: 2.15rem; }
-  .price-value { font-size: 1.95rem; }
-  .faq-q { padding: 15px 16px; font-size: 0.92rem; }
-  .faq-a p { padding: 0 16px 15px; font-size: 0.85rem; }
-  .contact-card { padding: 13px; }
-  .footer { padding: 24px 0 92px; }
-
-  /* Compact FAB & Full-Screen Mobile Admin */
-  .fab-stack { right: 12px; bottom: 12px; }
-  .floating-wa { width: 46px; height: 46px; }
-  .admin-topbar { padding: 12px 14px; }
-  .admin-body { padding: 14px; }
+  .section { padding: 46px 0 !important; }
+  .sec-title { font-size: clamp(1.4rem, 6vw, 1.85rem) !important; }
+  .estimator-shell, .contact-form-box, .skill-card, .price-card, .review-card { padding: 16px !important; border-radius: 16px !important; }
+  .est-total { font-size: 2.05rem !important; }
+  .price-value { font-size: 1.85rem !important; }
+  .footer { padding: 24px 0 92px !important; }
 }

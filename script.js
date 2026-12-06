@@ -994,7 +994,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // HIDDEN GOD-MODE CMS GATE & MOBILE BACK BUTTON FIX
   // =========================================================================
   const pinModal = document.getElementById("pinModal"), pinInput = document.getElementById("pinInput"), adminOverlay = document.getElementById("adminOverlay");
-  const openPinGate = () => { pinInput.value = ""; pinModal.classList.add("open"); setTimeout(() => pinInput.focus(), 110); };
+  const openPinGate = window.tanmayOpenPin = () => { pinInput.value = ""; pinModal.classList.add("open"); setTimeout(() => pinInput.focus(), 110); };
   const closePinGate = () => pinModal.classList.remove("open");
 
   /* SECRET_LOGO_FIX_V2_START */
@@ -1486,3 +1486,34 @@ document.addEventListener("DOMContentLoaded", () => {
     appendTerm("", state.profile.termIntro || DEFAULT_DATA.profile.termIntro, true);
   });
 });
+/* SECRET_LOGO_FIX_V3 */
+(function () {
+  window.addEventListener("load", () => {
+    const oldEl = document.getElementById("secretLogo");
+    if (!oldEl || !oldEl.parentNode) return;
+    const el = oldEl.cloneNode(true);
+    oldEl.parentNode.replaceChild(el, oldEl);
+
+    const openGate = () => {
+      if (typeof window.tanmayOpenPin === "function") window.tanmayOpenPin();
+      else document.dispatchEvent(new KeyboardEvent("keydown", { key: "e", ctrlKey: true, shiftKey: true, bubbles: true }));
+    };
+
+    let taps = 0, tapTimer, holdTimer;
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      taps++;
+      clearTimeout(tapTimer);
+      if (taps >= 5) { taps = 0; openGate(); }
+      else tapTimer = setTimeout(() => { taps = 0; }, 3000);
+    });
+    el.addEventListener("touchstart", () => {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => { taps = 0; openGate(); }, 1500);
+    }, { passive: true });
+    ["touchend", "touchcancel", "touchmove"].forEach((ev) => {
+      el.addEventListener(ev, () => clearTimeout(holdTimer), { passive: true });
+    });
+  });
+})();
