@@ -1517,3 +1517,33 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 })();
+/* MOBILE_MENU_FIX_V4 */
+(function () {
+  window.addEventListener("DOMContentLoaded", () => {
+    const nav = document.getElementById("navLinks");
+    const dockPill = document.querySelector(".dock-pill");
+    const dockRight = document.querySelector(".dock-right");
+    const backdrop = document.getElementById("navBackdrop");
+    if (!nav || !dockPill) return;
+
+    if (!nav.querySelector(".mob-nav-head")) {
+      const head = document.createElement("div");
+      head.className = "mob-nav-head";
+      head.innerHTML = '<span>NAVIGATION</span><button type="button" class="mob-nav-close" aria-label="Close Menu">&times;</button>';
+      head.querySelector(".mob-nav-close").addEventListener("click", () => {
+        if (backdrop) backdrop.click();
+      });
+      nav.prepend(head);
+    }
+
+    function placeNav() {
+      if (window.innerWidth <= 680) {
+        if (nav.parentNode !== document.body) document.body.appendChild(nav);
+      } else {
+        if (nav.parentNode !== dockPill) dockPill.insertBefore(nav, dockRight || null);
+      }
+    }
+    placeNav();
+    window.addEventListener("resize", placeNav);
+  });
+})();
