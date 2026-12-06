@@ -500,22 +500,81 @@ body.no-custom-cursor .cursor-dot, body.no-custom-cursor .cursor-ring { display:
   .floating-ai { padding: 8px 13px 8px 9px; font-size: 0.8rem; }
   .ai-chat-window { right: 10px; left: 10px; bottom: 10px; width: auto; height: 82svh; border-radius: 18px; }
 }
-/* MOBILE_OVERFLOW_FIX_V1 */
-.hero, .section { max-width: 100%; overflow-x: clip; }
+/* MOBILE_PRO_POLISH_V2 */
+html, body { max-width: 100%; overflow-x: clip; }
+.hero, .section, .marquee-band { max-width: 100%; overflow-x: clip; }
+#secretLogo { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: pointer; }
+
+/* Crisp modern numerals instead of ultra-wide stretched Syne digits */
+.stat-v, .est-total, .price-value, .pre-num {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: -0.025em;
+}
+
 .hero-left, .hero-right, .term-window, .term-bar, .term-quick, .term-input-row,
-.contact-left, .contact-form-box, .est-left, .est-right { min-width: 0; max-width: 100%; }
+.contact-left, .contact-form-box, .est-left, .est-right, .skill-card, .work-card,
+.price-card, .review-card { min-width: 0; max-width: 100%; }
 .term-title { min-width: 0; flex: 1; }
+
 @media (max-width: 980px) {
   .hero-wrap, .contact-grid, .estimator-shell { grid-template-columns: minmax(0, 1fr); }
 }
+
 @media (max-width: 680px) {
-  .hero-title { font-size: clamp(1.55rem, 6.8vw, 2.15rem); line-height: 1.12; overflow-wrap: break-word; }
-  .hero-bio { font-size: 0.9rem; max-width: 100%; }
-  .status-chip { font-size: 0.62rem; max-width: 100%; white-space: normal; }
-  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
-  .stat-v { font-size: 1.25rem; }
-  .stat-l { font-size: 0.68rem; line-height: 1.3; }
-  .est-total { font-size: 2rem; }
-  .term-bar { padding: 10px 11px; }
-  .term-badge { font-size: 0.58rem; padding: 2px 6px; }
+  .container { width: 100%; padding: 0 16px; }
+  .dock-header { top: 8px; padding: 0 12px; margin-top: 8px; }
+  .dock-pill { padding: 8px 10px 8px 14px; border-radius: 16px; }
+  .brand-text { font-size: 1.12rem; }
+
+  .hero { padding: 24px 0 40px; min-height: auto; }
+  .status-chip { font-size: 0.62rem; padding: 5px 11px; max-width: 100%; white-space: normal; line-height: 1.35; margin-bottom: 14px; }
+  .hero-title { font-size: clamp(1.65rem, 7.2vw, 2.2rem); line-height: 1.12; letter-spacing: -0.025em; overflow-wrap: break-word; margin-bottom: 14px; }
+  .hero-bio { font-size: 0.91rem; line-height: 1.62; max-width: 100%; margin-bottom: 20px; }
+  .hero-btns { gap: 10px; margin-bottom: 22px; }
+  .hero-btns .btn { padding: 13px 18px; border-radius: 13px; font-size: 0.92rem; }
+
+  /* 3 Sleek Mobile Glass Stat Cards */
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding-top: 16px; width: 100%; }
+  .hero-stats > div {
+    background: rgba(255, 255, 255, 0.038);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 11px 6px;
+    text-align: center;
+  }
+  .stat-v { font-size: 1.28rem; color: var(--accent); }
+  .stat-l { font-size: 0.65rem; line-height: 1.28; margin-top: 4px; }
+
+  /* Compact App-Like Terminal */
+  .term-window { border-radius: 16px; }
+  .term-bar { padding: 9px 11px; }
+  .term-title { font-size: 0.64rem; }
+  .term-badge { font-size: 0.56rem; padding: 2px 6px; }
+  .term-screen { height: 175px; padding: 12px; font-size: 0.72rem; word-break: break-word; }
+  .term-input-row { padding: 8px 10px; }
+  .term-input-row input { font-size: 0.76rem; }
+
+  /* Sections & Cards */
+  .section { padding: 48px 0; }
+  .sec-head { margin-bottom: 24px; gap: 12px; }
+  .sec-title { font-size: clamp(1.45rem, 6.2vw, 1.92rem); }
+  .sec-sub { font-size: 0.86rem; }
+  .skill-card, .price-card, .review-card, .contact-form-box { padding: 18px; border-radius: 16px; }
+  .work-thumb { height: 168px; }
+  .work-body { padding: 15px; }
+  .estimator-shell { padding: 16px; gap: 18px; border-radius: 16px; }
+  .est-choice { padding: 12px 13px; border-radius: 12px; }
+  .est-right { padding: 18px; border-radius: 14px; }
+  .est-total { font-size: 2.15rem; }
+  .price-value { font-size: 1.95rem; }
+  .faq-q { padding: 15px 16px; font-size: 0.92rem; }
+  .faq-a p { padding: 0 16px 15px; font-size: 0.85rem; }
+  .contact-card { padding: 13px; }
+  .footer { padding: 24px 0 92px; }
+
+  /* Compact FAB & Full-Screen Mobile Admin */
+  .fab-stack { right: 12px; bottom: 12px; }
+  .floating-wa { width: 46px; height: 46px; }
+  .admin-topbar { padding: 12px 14px; }
+  .admin-body { padding: 14px; }
 }

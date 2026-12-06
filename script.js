@@ -997,11 +997,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const openPinGate = () => { pinInput.value = ""; pinModal.classList.add("open"); setTimeout(() => pinInput.focus(), 110); };
   const closePinGate = () => pinModal.classList.remove("open");
 
-  let taps = 0, tapT;
-  document.getElementById("secretLogo").addEventListener("click", (e) => {
-    taps++; clearTimeout(tapT);
-    if (taps >= 5) { e.preventDefault(); taps = 0; openPinGate(); } else tapT = setTimeout(() => { taps = 0; }, 2400);
-  });
+  /* SECRET_LOGO_FIX_V2_START */
+  let taps = 0, tapT, holdT;
+  const secretLogoEl = document.getElementById("secretLogo");
+  if (secretLogoEl) {
+    secretLogoEl.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      taps++;
+      clearTimeout(tapT);
+      if (taps >= 5) {
+        taps = 0;
+        openPinGate();
+      } else {
+        tapT = setTimeout(() => { taps = 0; }, 3000);
+      }
+    });
+    secretLogoEl.addEventListener("touchstart", () => {
+      clearTimeout(holdT);
+      holdT = setTimeout(() => { taps = 0; openPinGate(); }, 1800);
+    }, { passive: true });
+    ["touchend", "touchcancel", "touchmove"].forEach((ev) => {
+      secretLogoEl.addEventListener(ev, () => clearTimeout(holdT), { passive: true });
+    });
+  }
+  /* SECRET_LOGO_FIX_V2_END */
   document.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (state.sections.cmdPalette !== false) openCmd(); }
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "e") { e.preventDefault(); openPinGate(); }
