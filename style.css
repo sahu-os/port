@@ -687,3 +687,355 @@ section[id] { scroll-margin-top: 84px; }
   }
   .mob-quick-btn:active { transform: scale(0.96); }
 }
+/* VISUAL_OVERDRIVE_V7 */
+@property --spin-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Richer 3-Stop Luminous Themes (Punchier & Deeper Glow) */
+:root, [data-theme="cyan"]    { --accent: #00e5ff; --accent-2: #3b82f6; --accent-3: #a855f7; --accent-rgb: 0, 229, 255; --accent-ink: #02131c; }
+[data-theme="emerald"]        { --accent: #10f59b; --accent-2: #06b6d4; --accent-3: #3b82f6; --accent-rgb: 16, 245, 155; --accent-ink: #021810; }
+[data-theme="violet"]         { --accent: #c084fc; --accent-2: #ec4899; --accent-3: #6366f1; --accent-rgb: 192, 132, 252; --accent-ink: #0b0414; }
+[data-theme="amber"]          { --accent: #fbbf24; --accent-2: #f97316; --accent-3: #ef4444; --accent-rgb: 251, 191, 36; --accent-ink: #09090b; }
+[data-theme="crimson"]        { --accent: #ff3b5c; --accent-2: #f97316; --accent-3: #a855f7; --accent-rgb: 255, 59, 92; --accent-ink: #ffffff; }
+[data-theme="mono"]           { --accent: #ffffff; --accent-2: #a1a1aa; --accent-3: #52525b; --accent-rgb: 255, 255, 255; --accent-ink: #09090b; }
+
+/* Keyframe Engine */
+@keyframes borderSpin { to { --spin-angle: 360deg; } }
+@keyframes textShimmer {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes auroraDrift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(45px, 35px) scale(1.16); }
+}
+@keyframes auroraDrift2 {
+  0%, 100% { transform: translate(0, 0) scale(1.05); }
+  50%      { transform: translate(-50px, -30px) scale(0.92); }
+}
+@keyframes auroraDrift3 {
+  0%, 100% { transform: translate(-50%, 0) scale(0.95); opacity: 0.45; }
+  50%      { transform: translate(-50%, -40px) scale(1.18); opacity: 0.78; }
+}
+@keyframes cyberGridFlow {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 48px; }
+}
+@keyframes meteorShoot {
+  0%   { transform: translate3d(0, 0, 0) rotate(-35deg); opacity: 0; }
+  6%   { opacity: 1; }
+  28%  { transform: translate3d(-520px, 365px, 0) rotate(-35deg); opacity: 0; }
+  100% { transform: translate3d(-520px, 365px, 0) rotate(-35deg); opacity: 0; }
+}
+@keyframes btnShine {
+  0%   { left: -120%; }
+  22%  { left: 140%; }
+  100% { left: 140%; }
+}
+@keyframes statFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-5px); }
+}
+@keyframes scanSweep {
+  0%   { top: -25%; opacity: 0; }
+  15%  { opacity: 0.85; }
+  85%  { opacity: 0.85; }
+  100% { top: 115%; opacity: 0; }
+}
+@keyframes eqDance {
+  0%, 100% { transform: scaleY(0.3); }
+  50%      { transform: scaleY(1); }
+}
+@keyframes skillStripe {
+  0%   { background-position: 0 0; }
+  100% { background-position: 32px 0; }
+}
+@keyframes caretBlink {
+  0%, 49%  { opacity: 1; }
+  50%, 100%{ opacity: 0; }
+}
+@keyframes scrollBob {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50%      { transform: translateY(6px); opacity: 1; }
+}
+@keyframes aiRingPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55), 0 14px 36px rgba(0,0,0,0.68); }
+  70%  { box-shadow: 0 0 0 14px rgba(var(--accent-rgb), 0), 0 14px 36px rgba(0,0,0,0.68); }
+  100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0), 0 14px 36px rgba(0,0,0,0.68); }
+}
+@keyframes hexSpinSlow {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 1. Top Scroll Progress Laser */
+.scroll-laser {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 9000;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3, var(--accent-2)));
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.9), 0 0 28px rgba(var(--accent-rgb), 0.55);
+  transition: width 0.08s linear;
+}
+
+/* 2. Fixed Multi-Layer Living FX Stage (Zero Mobile Overflow Guaranteed) */
+.fx-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.fx-aurora {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.fx-aurora.a1 {
+  width: 440px; height: 440px; top: -130px; left: -110px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.42), transparent 70%);
+  animation: auroraDrift1 11s ease-in-out infinite;
+}
+.fx-aurora.a2 {
+  width: 420px; height: 420px; bottom: -120px; right: -100px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 45%, transparent), transparent 70%);
+  animation: auroraDrift2 13s ease-in-out infinite;
+}
+.fx-aurora.a3 {
+  width: 340px; height: 340px; top: 38%; left: 52%;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.24), transparent 70%);
+  animation: auroraDrift3 9.5s ease-in-out infinite;
+}
+
+/* 3D Perspective Moving Cyber Floor */
+.fx-cyber-grid {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: -14%;
+  height: 58vh;
+  background-image:
+    linear-gradient(rgba(var(--accent-rgb), 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--accent-rgb), 0.14) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(460px) rotateX(64deg);
+  transform-origin: center bottom;
+  mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.28) 55%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.28) 55%, transparent 100%);
+  animation: cyberGridFlow 2.6s linear infinite;
+  opacity: 0.65;
+}
+
+/* Shooting Neon Meteors */
+.fx-meteor {
+  position: absolute;
+  width: 120px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), rgba(255,255,255,0.9), transparent);
+  box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.85);
+  opacity: 0;
+  animation: meteorShoot 7.5s linear infinite;
+}
+.fx-meteor.m1 { top: 8%;  left: 78%; animation-delay: 0.4s; animation-duration: 6.5s; }
+.fx-meteor.m2 { top: 22%; left: 95%; animation-delay: 2.6s; animation-duration: 8.2s; }
+.fx-meteor.m3 { top: 4%;  left: 48%; animation-delay: 4.5s; animation-duration: 7.4s; }
+.fx-meteor.m4 { top: 36%; left: 88%; animation-delay: 6.1s; animation-duration: 9.0s; }
+
+/* 3. Navbar Hex Spin + Glass Glow */
+.brand-hex {
+  animation: hexSpinSlow 14s linear infinite;
+  box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.7);
+}
+.dock-pill {
+  box-shadow: 0 14px 44px rgba(0,0,0,0.55), 0 0 24px rgba(var(--accent-rgb), 0.1) !important;
+  border-color: rgba(var(--accent-rgb), 0.22) !important;
+}
+
+/* 4. Hero Living Typewriter + Shimmer Headline */
+.hero-type-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04);
+  border-left: 2.5px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: #e6f4ff;
+  max-width: 100%;
+  overflow: hidden;
+}
+.ht-prefix { color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.ht-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ht-cursor { color: var(--accent); font-weight: 700; animation: caretBlink 0.85s steps(1) infinite; }
+
+.text-gradient {
+  background: linear-gradient(120deg, var(--accent) 0%, #ffffff 28%, var(--accent-2) 55%, var(--accent-3, var(--accent)) 82%, var(--accent) 100%) !important;
+  background-size: 240% auto !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  animation: textShimmer 4.2s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(var(--accent-rgb), 0.35));
+}
+
+/* 5. Liquid Shine Primary Buttons */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)) !important;
+  box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.38), inset 0 1px 0 rgba(255,255,255,0.3) !important;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -120%;
+  width: 55%;
+  height: 140%;
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,0.48), transparent);
+  transform: skewX(-20deg);
+  animation: btnShine 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 6. Levitating Glass Stat Cards */
+.hero-stats > div {
+  position: relative;
+  overflow: hidden;
+  animation: statFloat 4.2s ease-in-out infinite;
+}
+.hero-stats > div:nth-child(2) { animation-delay: 0.7s; }
+.hero-stats > div:nth-child(3) { animation-delay: 1.4s; }
+.hero-stats > div::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 15%; right: 15%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.85;
+}
+
+/* 7. Racing Conic Neon Border on Terminal, Quote Card & Featured Plan */
+.term-window,
+.est-right,
+.price-card.featured {
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(180deg, rgba(11, 14, 24, 0.94), rgba(6, 8, 15, 0.97)) padding-box,
+    conic-gradient(from var(--spin-angle), rgba(255,255,255,0.06) 10%, rgba(var(--accent-rgb), 0.95) 38%, var(--accent-2) 55%, rgba(255,255,255,0.06) 80%) border-box !important;
+  animation: borderSpin 4.6s linear infinite;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.72), 0 0 32px rgba(var(--accent-rgb), 0.16) !important;
+}
+
+/* Terminal Telemetry HUD + Holographic Scanline */
+.term-telemetry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(var(--accent-rgb), 0.06);
+  border-bottom: 1px solid rgba(var(--accent-rgb), 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #cbd5e1;
+}
+.tt-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.tt-eq { display: inline-flex; align-items: flex-end; gap: 2.5px; height: 12px; }
+.tt-eq span {
+  width: 2.5px; height: 100%; border-radius: 2px; background: var(--accent);
+  transform-origin: bottom; animation: eqDance 0.9s ease-in-out infinite;
+}
+.tt-eq span:nth-child(2) { animation-delay: 0.15s; }
+.tt-eq span:nth-child(3) { animation-delay: 0.3s; }
+.tt-eq span:nth-child(4) { animation-delay: 0.45s; }
+.tt-right { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+.term-screen { position: relative; overflow-x: hidden; }
+.term-scanline {
+  position: absolute;
+  left: 0; right: 0; height: 34px;
+  background: linear-gradient(180deg, transparent, rgba(var(--accent-rgb), 0.14), transparent);
+  pointer-events: none;
+  animation: scanSweep 4.8s linear infinite;
+}
+
+/* 8. Liquid Animated Skill Bars & Hover Glows */
+.sb-fill {
+  position: relative;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2)) !important;
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.55);
+}
+.sb-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(125deg, rgba(255,255,255,0.3) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0.3) 75%, transparent 75%, transparent);
+  background-size: 16px 16px;
+  animation: skillStripe 1.2s linear infinite;
+}
+
+/* 9. Project Cards & Eyebrows Animation */
+.eyebrow {
+  position: relative;
+  padding-left: 14px;
+}
+.eyebrow::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%; transform: translateY(-50%);
+  width: 7px; height: 7px; border-radius: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: blink 1.6s infinite;
+}
+.work-card:hover .work-thumb { filter: saturate(1.18); }
+.work-card .work-hover-icon {
+  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.14);
+}
+.marquee-band {
+  border-top-color: rgba(var(--accent-rgb), 0.25) !important;
+  border-bottom-color: rgba(var(--accent-rgb), 0.25) !important;
+  background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.04), rgba(255,255,255,0.015), rgba(var(--accent-rgb), 0.04)) !important;
+}
+.marquee-band:hover .marquee-track { animation-play-state: paused; }
+
+/* 10. Floating AI Button Pulse Aura */
+.floating-ai {
+  animation: aiRingPulse 2.8s infinite;
+}
+
+/* Scroll Cue at bottom of Hero */
+.hero-scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  animation: scrollBob 2.2s ease-in-out infinite;
+}
+.hero-scroll-cue span { color: var(--accent); font-size: 0.95rem; }
+
+@media (max-width: 680px) {
+  .fx-aurora.a1, .fx-aurora.a2 { width: 280px; height: 280px; filter: blur(75px); }
+  .fx-cyber-grid { height: 42vh; background-size: 36px 36px; opacity: 0.5; }
+  .hero-type-row { font-size: 0.74rem; padding: 4px 10px; margin-bottom: 11px; }
+  .term-telemetry { font-size: 0.58rem; padding: 5px 10px; }
+  .hero-scroll-cue { display: none; }
+}

@@ -1699,3 +1699,125 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 })();
+/* VISUAL_OVERDRIVE_V7 */
+(function () {
+  function bootVisualOverdrive() {
+    // 1. Top Scroll Progress Laser
+    if (!document.getElementById("scrollLaser")) {
+      const laser = document.createElement("div");
+      laser.id = "scrollLaser";
+      laser.className = "scroll-laser";
+      document.body.prepend(laser);
+      window.addEventListener("scroll", () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        laser.style.width = Math.min(100, (window.scrollY / max) * 100) + "%";
+      }, { passive: true });
+    }
+
+    // 2. Multi-Layer Living FX Stage (Aurora + 3D Cyber Grid + Meteors)
+    if (!document.getElementById("fxStage")) {
+      const stage = document.createElement("div");
+      stage.id = "fxStage";
+      stage.className = "fx-stage";
+      stage.setAttribute("aria-hidden", "true");
+      stage.innerHTML =
+        '<div class="fx-aurora a1"></div>' +
+        '<div class="fx-aurora a2"></div>' +
+        '<div class="fx-aurora a3"></div>' +
+        '<div class="fx-cyber-grid"></div>' +
+        '<div class="fx-meteor m1"></div>' +
+        '<div class="fx-meteor m2"></div>' +
+        '<div class="fx-meteor m3"></div>' +
+        '<div class="fx-meteor m4"></div>';
+      document.body.prepend(stage);
+    }
+
+    // 3. Hero Live Typewriter Role Row
+    const heroTitle = document.getElementById("heroTitle");
+    if (heroTitle && !document.getElementById("heroTypeRow")) {
+      const row = document.createElement("div");
+      row.id = "heroTypeRow";
+      row.className = "hero-type-row";
+      row.innerHTML = '<span class="ht-prefix">&gt;_</span><span class="ht-text" id="heroTypeText"></span><span class="ht-cursor">|</span>';
+      heroTitle.parentNode.insertBefore(row, heroTitle);
+
+      const roles = [
+        "Full-Stack Web & Firebase Architect",
+        "Hidden Phone-Editable Live CMS",
+        "Voice AI Assistants & Automation",
+        "High-Retention Video Editing"
+      ];
+      const target = document.getElementById("heroTypeText");
+      let rIdx = 0, cIdx = 0, deleting = false;
+
+      function tickType() {
+        const word = roles[rIdx];
+        if (!deleting) {
+          cIdx++;
+          target.textContent = word.slice(0, cIdx);
+          if (cIdx >= word.length) {
+            deleting = true;
+            setTimeout(tickType, 1650);
+            return;
+          }
+          setTimeout(tickType, 52);
+        } else {
+          cIdx--;
+          target.textContent = word.slice(0, cIdx);
+          if (cIdx <= 0) {
+            deleting = false;
+            rIdx = (rIdx + 1) % roles.length;
+            setTimeout(tickType, 260);
+            return;
+          }
+          setTimeout(tickType, 28);
+        }
+      }
+      tickType();
+    }
+
+    // 4. Terminal Telemetry HUD + Holographic Scanline
+    const termBar = document.querySelector(".term-bar");
+    if (termBar && !document.getElementById("termTelemetry")) {
+      const tel = document.createElement("div");
+      tel.id = "termTelemetry";
+      tel.className = "term-telemetry";
+      tel.innerHTML =
+        '<div class="tt-left">' +
+          '<div class="tt-eq"><span></span><span></span><span></span><span></span></div>' +
+          '<span>ENGINE: ACTIVE &bull; FIREBASE SYNC</span>' +
+        '</div>' +
+        '<div class="tt-right" id="ttFps">60 FPS</div>';
+      termBar.insertAdjacentElement("afterend", tel);
+
+      const fpsEl = document.getElementById("ttFps");
+      setInterval(() => {
+        if (fpsEl) fpsEl.textContent = (58 + Math.floor(Math.random() * 3)) + " FPS";
+      }, 1400);
+    }
+
+    const termScreen = document.getElementById("termOutput");
+    if (termScreen && !termScreen.querySelector(".term-scanline")) {
+      const scan = document.createElement("div");
+      scan.className = "term-scanline";
+      termScreen.appendChild(scan);
+    }
+
+    // 5. Desktop Hero Scroll Cue
+    const heroLeft = document.querySelector(".hero-left");
+    if (heroLeft && !document.getElementById("heroScrollCue")) {
+      const cue = document.createElement("a");
+      cue.id = "heroScrollCue";
+      cue.href = "#skills";
+      cue.className = "hero-scroll-cue";
+      cue.innerHTML = '<span>&darr;</span> SCROLL TO EXPLORE ARCHITECTURE';
+      heroLeft.appendChild(cue);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootVisualOverdrive);
+  } else {
+    bootVisualOverdrive();
+  }
+})();
