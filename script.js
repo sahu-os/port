@@ -1524,24 +1524,21 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 })();
-/* MOBILE_MENU_FIX_V4 */
+/* UNIFIED_MOBILE_NAV_V6 */
 (function () {
-  window.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("load", () => {
     const nav = document.getElementById("navLinks");
     const dockPill = document.querySelector(".dock-pill");
     const dockRight = document.querySelector(".dock-right");
-    const backdrop = document.getElementById("navBackdrop");
-    if (!nav || !dockPill) return;
+    const oldToggle = document.getElementById("menuToggle");
+    const oldBackdrop = document.getElementById("navBackdrop");
+    if (!nav || !dockPill || !oldToggle || !oldBackdrop) return;
 
-    if (!nav.querySelector(".mob-nav-head")) {
-      const head = document.createElement("div");
-      head.className = "mob-nav-head";
-      head.innerHTML = '<span>NAVIGATION</span><button type="button" class="mob-nav-close" aria-label="Close Menu">&times;</button>';
-      head.querySelector(".mob-nav-close").addEventListener("click", () => {
-        if (backdrop) backdrop.click();
-      });
-      nav.prepend(head);
-    }
+    // 1. Cleanly replace toggle & backdrop to eliminate any duplicate/conflicting listeners
+    const menuToggle = oldToggle.cloneNode(true);
+    oldToggle.parentNode.replaceChild(menuToggle, oldToggle);
+    const backdrop = oldBackdrop.cloneNode(true);
+    oldBackdrop.parentNode.replaceChild(backdrop, oldBackdrop);
 
     function placeNav() {
       if (window.innerWidth <= 680) {
@@ -1552,50 +1549,109 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     placeNav();
     window.addEventListener("resize", placeNav);
-  });
-})();
-/* FULL_AUDIT_FIX_V5 */
-(function () {
-  window.addEventListener("DOMContentLoaded", () => {
-    // 1. Mobile Menu Back-Button + Background Scroll Lock
-    const nav = document.getElementById("navLinks");
-    const backdrop = document.getElementById("navBackdrop");
-    if (nav && backdrop) {
-      let navWasOpen = false;
-      let closingNavByPop = false;
-      let navAnchorClicked = false;
 
-      nav.querySelectorAll('a[href^="#"]').forEach((a) => {
-        a.addEventListener("click", () => { navAnchorClicked = true; setTimeout(() => { navAnchorClicked = false; }, 350); });
+    function unlockScroll() {
+      if (!document.getElementById("adminOverlay")?.classList.contains("open")) {
+        document.body.style.overflow = "";
+        document.documentElement.style.overflow = "";
+      }
+    }
+
+    function openMobNav() {
+      placeNav();
+      nav.classList.add("open");
+      backdrop.classList.add("open");
+      menuToggle.classList.add("active");
+      document.body.style.overflow = "hidden";
+      try {
+        if (!(history.state && history.state.tanmayMobNav)) {
+          history.pushState({ tanmayMobNav: true }, "");
+        }
+      } catch (_) {}
+    }
+
+    function closeMobNav(skipHistoryBack) {
+      const wasOpen = nav.classList.contains("open");
+      nav.classList.remove("open");
+      backdrop.classList.remove("open");
+      menuToggle.classList.remove("active");
+      unlockScroll();
+      if (wasOpen && history.state && history.state.tanmayMobNav) {
+        try {
+          if (skipHistoryBack) history.replaceState(null, "");
+          else history.back();
+        } catch (_) {}
+      }
+    }
+
+    menuToggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (nav.classList.contains("open")) closeMobNav(false);
+      else openMobNav();
+    });
+
+    backdrop.addEventListener("click", () => closeMobNav(false));
+    const closeBtn = document.getElementById("mobNavCloseBtn");
+    if (closeBtn) closeBtn.addEventListener("click", () => closeMobNav(false));
+
+    // Phone Back button cleanly closes menu without exiting website
+    window.addEventListener("popstate", () => {
+      if (nav.classList.contains("open")) {
+        nav.classList.remove("open");
+        backdrop.classList.remove("open");
+        menuToggle.classList.remove("active");
+        unlockScroll();
+      }
+    });
+
+    // 2. Guaranteed Smooth Scroll for EVERY #section link (Menu + Hero + Banner)
+    function scrollToSection(hash) {
+      if (!hash || hash === "#" || hash.length < 2) return;
+      const target = document.querySelector(hash);
+      if (!target) return;
+      unlockScroll();
+      target.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+      target.classList.add("visible");
+      const topY = target.getBoundingClientRect().top + window.scrollY - 82;
+      window.scrollTo({ top: Math.max(0, topY), behavior: "smooth" });
+    }
+
+    // Rebind all links inside mobile/desktop nav cleanly
+    nav.querySelectorAll('a[href^="#"]').forEach((oldLink) => {
+      const link = oldLink.cloneNode(true);
+      oldLink.parentNode.replaceChild(link, oldLink);
+      link.addEventListener("click", (e) => {
+        const href = link.getAttribute("href");
+        if (!href || !href.startsWith("#")) return;
+        e.preventDefault();
+        e.stopPropagation();
+        closeMobNav(true);
+        setTimeout(() => scrollToSection(href), 70);
       });
+    });
 
-      new MutationObserver(() => {
-        const isOpen = nav.classList.contains("open");
-        if (isOpen === navWasOpen) return;
-        navWasOpen = isOpen;
-        if (isOpen) {
-          document.body.style.overflow = "hidden";
-          try { history.pushState({ osMobNav: true }, ""); } catch (_) {}
-        } else {
-          if (!document.getElementById("adminOverlay")?.classList.contains("open")) {
-            document.body.style.overflow = "";
-          }
-          if (!closingNavByPop && !navAnchorClicked && history.state && history.state.osMobNav) {
-            try { history.back(); } catch (_) {}
-          }
-        }
-      }).observe(nav, { attributes: true, attributeFilter: ["class"] });
-
-      window.addEventListener("popstate", () => {
-        if (nav.classList.contains("open")) {
-          closingNavByPop = true;
-          backdrop.click();
-          setTimeout(() => { closingNavByPop = false; }, 150);
-        }
+    // Quick buttons inside mobile menu footer
+    const qCmd = document.getElementById("mobQuickCmd");
+    if (qCmd) {
+      qCmd.addEventListener("click", () => {
+        closeMobNav(true);
+        setTimeout(() => document.getElementById("cmdTriggerBtn")?.click(), 120);
+      });
+    }
+    const qAi = document.getElementById("mobQuickAi");
+    if (qAi) {
+      qAi.addEventListener("click", () => {
+        closeMobNav(true);
+        const aiBtn = document.getElementById("aiLauncherBtn");
+        setTimeout(() => {
+          if (aiBtn && !aiBtn.classList.contains("section-hidden")) aiBtn.click();
+          else scrollToSection("#contact");
+        }, 120);
       });
     }
 
-    // 2. Command Palette (Ctrl+K) Enter-to-Run + Empty Message
+    // 3. Command Palette Enter-to-Run + Empty State
     const cmdInput = document.getElementById("cmdInput");
     const cmdList = document.getElementById("cmdList");
     if (cmdInput && cmdList) {
@@ -1613,7 +1669,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
 
-    // 3. Live Preview for Custom Colors & Font Style inside God-Mode CMS
+    // 4. Live Preview for Custom Colors & Font Style inside God-Mode CMS
     const cUse = document.getElementById("admUseCustomColors");
     const c1El = document.getElementById("admColor1");
     const c2El = document.getElementById("admColor2");

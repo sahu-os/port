@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;700;800&family=Space+Grotesk:wght@500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1206231614" />
+  <link rel="stylesheet" href="style.css?v=1207083130" />
 </head>
 <body>
   <!-- Live Reactive Neural Network Background -->
@@ -46,12 +46,53 @@
       </div>
 
       <nav class="nav-links" id="navLinks">
-        <a href="#skills" data-nav-sec="skills">Skills</a>
-        <a href="#work" data-nav-sec="projects">Work</a>
-        <a href="#estimator" data-nav-sec="estimator">Quote</a>
-        <a href="#pricing" data-nav-sec="pricing">Plans</a>
-        <a href="#faq" data-nav-sec="faq">FAQ</a>
-        <a href="#contact" class="nav-pill-cta">Hire Me</a>
+        <div class="mob-nav-head">
+          <div class="mob-nav-brand">
+            <span class="mob-dot"></span>
+            <div>
+              <strong>TANMAY.OS</strong>
+              <span>QUICK NAVIGATION</span>
+            </div>
+          </div>
+          <button type="button" class="mob-nav-close" id="mobNavCloseBtn" aria-label="Close Menu">&times;</button>
+        </div>
+
+        <a href="#skills" class="nav-item" data-nav-sec="skills">
+          <span class="nav-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <span class="nav-txt"><strong>Skills</strong><small class="nav-sub">Web, AI &amp; Editing Stack</small></span>
+          <span class="nav-arrow">&rsaquo;</span>
+        </a>
+
+        <a href="#work" class="nav-item" data-nav-sec="projects">
+          <span class="nav-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+          <span class="nav-txt"><strong>Work</strong><small class="nav-sub">Live Sites, Apps &amp; Edits</small></span>
+          <span class="nav-arrow">&rsaquo;</span>
+        </a>
+
+        <a href="#estimator" class="nav-item" data-nav-sec="estimator">
+          <span class="nav-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></span>
+          <span class="nav-txt"><strong>Quote</strong><small class="nav-sub">Live Price Calculator</small></span>
+          <span class="nav-arrow">&rsaquo;</span>
+        </a>
+
+        <a href="#pricing" class="nav-item" data-nav-sec="pricing">
+          <span class="nav-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg></span>
+          <span class="nav-txt"><strong>Plans</strong><small class="nav-sub">Packages &amp; Pricing</small></span>
+          <span class="nav-arrow">&rsaquo;</span>
+        </a>
+
+        <a href="#faq" class="nav-item" data-nav-sec="faq">
+          <span class="nav-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span>
+          <span class="nav-txt"><strong>FAQ</strong><small class="nav-sub">Hosting, CMS &amp; Delivery</small></span>
+          <span class="nav-arrow">&rsaquo;</span>
+        </a>
+
+        <a href="#contact" class="nav-pill-cta">Hire Me &rarr;</a>
+
+        <div class="mob-nav-foot">
+          <button type="button" class="mob-quick-btn" id="mobQuickCmd">Search Menu</button>
+          <button type="button" class="mob-quick-btn accent-btn" id="mobQuickAi">Ask AI</button>
+        </div>
       </nav>
 
       <div class="dock-right">
@@ -685,6 +726,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=1206231614"></script>
+  <script src="script.js?v=1207083130"></script>
 </body>
 </html>
